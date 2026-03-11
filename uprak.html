@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Jadwal Ekstrakurikuler</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .card {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 5px solid #4facfe;
+        }
+
+        .nama {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .info {
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📅 Jadwal Ekstrakurikuler</h1>
+
+    <div class="container">
+        <label for="hari"><b>Pilih Hari:</b></label>
+        <select id="hari" onchange="tampilkanJadwal()">
+            <option value="">-- Pilih Hari --</option>
+            <option value="senin">Senin</option>
+            <option value="selasa">Selasa</option>
+            <option value="rabu">Rabu</option>
+            <option value="kamis">Kamis</option>
+            <option value="jumat">Jumat</option>
+            <option value="sabtu">Sabtu</option>
+            <option value="minggu">Minggu</option>
+        </select>
+
+        <div id="hasil"></div>
+    </div>
+
+    <div class="footer">
+        © 2026 Aplikasi Jadwal Ekskul
+    </div>
+
+    <script>
+        const jadwalEkskul = {
+            senin: [
+                { nama: "Basket", jam: "16.00 - 17.30", tempat: "Lapangan Basket" },
+                { nama: "Tari", jam: "16.00 - 17.30", tempat: "Halaman Sekolah" }
+            ],
+            selasa: [
+                { nama: "Futsal", jam: "16.00 - 17.30", tempat: "Lapangan Futsal" },
+                { nama: "PMR", jam: "16.30 - 17.30", tempat: "UKS" }
+            ],
+            rabu: [
+                { nama: "Basket", jam: "16.00 - 17.30", tempat: "Lapangan Basket" },
+                { nama: "Paduan Suara", jam: "16.00 - 17.30", tempat: "Ruangan Biologi" }
+            ],
+            kamis: [
+                { nama: "Titik Fokus", jam: "16.00 - 17.30", tempat: "Ruang Lab Komputer" },
+                { nama: "Futsal", jam: "16.00 - 17.30", tempat: "Lapangan Futsal" }
+            ],
+            jumat: [
+                { nama: "Paduan Suara", jam: "16.30 - 17.00", tempat: "Mushola" },
+                { nama: "Paskibra", jam: "14.00 - 17.30", tempat: "Lapangan" }
+            ],
+            sabtu: [
+                { nama: "Tari", jam: "16.00 - 17.30", tempat: "Halaman Sekolah" },
+                { nama: "Teater", jam: "16.00 - 17.30", tempat: "Samping Perpustakaan" }
+            ],
+            minggu: [
+                { nama: "Libur", jam: "-", tempat: "-" }
+            ]
+        };
+
+        function tampilkanJadwal() {
+            const hari = document.getElementById("hari").value;
+            const hasil = document.getElementById("hasil");
+
+            hasil.innerHTML = "";
+
+            if (hari === "") {
+                hasil.innerHTML = "<p>Silakan pilih hari terlebih dahulu.</p>";
+                return;
+            }
+
+            const dataHari = jadwalEkskul[hari];
+
+            dataHari.forEach(item => {
+                hasil.innerHTML += `
+                    <div class="card">
+                        <div class="nama">${item.nama}</div>
+                        <div class="info">⏰ Jam: ${item.jam}</div>
+                        <div class="info">📍 Tempat: ${item.tempat}</div>
+                    </div>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>
